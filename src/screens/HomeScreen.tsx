@@ -7,10 +7,12 @@ import PrimaryButton from "../components/PrimaryButton";
 import { usePausesToday } from "../hooks/usePausesToday";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { RootStackParamList } from "../navigation";
+import { useReflectionsToday } from "../hooks/useReflectionsToday";
 
 export default function HomeScreen() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { count } = usePausesToday();
+  const { stats } = useReflectionsToday();
 
   return (
     <View
@@ -44,6 +46,29 @@ export default function HomeScreen() {
             {count}
           </Text>
         </View>
+        <View
+          style={{
+            padding: 20,
+            borderRadius: 16,
+            backgroundColor: "white",
+            marginBottom: 16,
+            shadowColor: "#000",
+            shadowOpacity: 0.05,
+            shadowRadius: 8,
+            elevation: 3,
+          }}
+        >
+          <Text style={{ color: colors.subtext, marginBottom: 6 }}>
+            Today's reflections
+          </Text>
+          <Text style={{ fontSize: 18, color: colors.text }}>
+            Continued: {stats.continue}
+          </Text>
+          <Text style={{ fontSize: 18, color: colors.text }}>
+            Not now: {stats.notNow}
+          </Text>
+        </View>
+
 
         <PrimaryButton title="Take a 5-second pause" onPress={() => nav.navigate("Pause")} />
       </Animated.View>

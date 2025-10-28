@@ -8,7 +8,7 @@ import { usePausesToday } from "../hooks/usePausesToday";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { RootStackParamList } from "../navigation";
 
-const DURATION = 5;
+const DURATION = 30;
 
 export default function PauseScreen() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -36,7 +36,8 @@ export default function PauseScreen() {
 
   const finish = async () => {
     await addPause();
-    nav.replace("Home");
+    // nav.replace("Home");
+    nav.replace("Reflection");
   };
 
   return (
